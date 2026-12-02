@@ -41,3 +41,5 @@
 2026-10-31 | /state | @duongnta | docs/partner-fee-management/srs/partner-fee-management-states.md | created 7-state PlantUML/Mermaid state diagram with 13 transitions and invalid transitions table
 2026-10-31 | /sequence | @duongnta | docs/partner-fee-management/srs/partner-fee-management-flows.md | created 3 core sequence diagrams: Maker submit & test fee, Checker approve/reject with diff, Scheduler auto-golive & pause/reactivate
 2026-10-31 | /figma | @duongnta | docs/partner-fee-management/srs/partner-fee-figma-screens.md | drew complete suite of 6 screens + 2 modals + 1 userflow diagram on Figma Desktop (file ForWork, page CTKM)
+2026-12-02 | /wireframe-html | @duongnta | docs/partner-fee-management/html-wireframe/partner-reporting-preview.html | added interactive partner reporting preview for CTT and QRGW, including filters, conditional CTT card-brand column, row action menu and document-style details
+2026-12-02 | /srs | @duongnta | docs/partner-fee-management/partner-reporting-spec.md | specified partner reporting navigation, filters, grid fields, CTT payment method/card brand rules and report detail contents

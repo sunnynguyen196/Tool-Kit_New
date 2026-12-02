@@ -3,11 +3,13 @@ type: wireframe-html-index
 feature: partner-fee-management
 status: complete
 version: 3.0
-updated: 2026-10-29
+updated: 2026-12-02
 links:
   - docs/partner-fee-management/brainstorms/partner-fee-management.md
   - docs/partner-fee-management/html-wireframe/partner-fee-full-screens.html
   - docs/partner-fee-management/html-wireframe/partner-fee-interactive-demo.html
+  - docs/partner-fee-management/partner-reporting-spec.md
+  - docs/partner-fee-management/html-wireframe/partner-reporting-preview.html
 ---
 
 # partner-fee-management — HTML Wireframes (V3.0 Full Suite)
@@ -21,6 +23,7 @@ links:
 | 1 | [partner-fee-full-screens.html](partner-fee-full-screens.html) | **SPA Full Screens Suite (28 màn)** | **Bộ 28 màn hình hoàn chỉnh đầy đủ nhất**: Danh sách (3 tabs), Chi tiết Maker (4 loại phí x 4 trạng thái NEW, PENDING, ACTIVE, DRAFT), Chi tiết Checker (PENDING + Action Phê duyệt/Từ chối), Lịch sử thay đổi (Audit trail timeline), Thêm mới (9 màn đầy đủ biến thể 4 loại phí), Cập nhật (4 màn), 5 Popups (Tính thử 1 bậc, Tính thử bậc thang, Gửi YCPD, Duyệt, Từ chối). | **Complete** | 2026-10-29 |
 | 2 | [partner-fee-interactive-demo.html](partner-fee-interactive-demo.html) | Single Page App (SPA) Demo | Bản demo tương tác nhanh tổng quát với chuyển màn động, modal tính thử phí và chuyển đổi vai trò Maker/Checker. | Complete | 2026-10-29 |
 | 3 | [partner-fee-wireframe.html](partner-fee-wireframe.html) | Standalone Viewer | Bản mirror độc lập mở trực tiếp trên mọi trình duyệt hoặc nhúng Confluence. | Complete | 2026-10-29 |
+| 4 | [partner-reporting-preview.html](partner-reporting-preview.html) | Báo cáo đối tác CTT/QRGW | Bộ lọc, bảng kết quả, menu ba chấm và màn chi tiết dạng chứng từ; CTT có phương thức thanh toán và thương hiệu thẻ có điều kiện. | Draft | 2026-12-02 |
 
 ---
 
@@ -73,6 +76,7 @@ links:
 
 ## Changelog
 
+- `2026-12-02`: Bổ sung đặc tả module Báo cáo thống kê ĐVCNTT/đối tác và preview tương tác báo cáo CTT/QRGW; thêm xem chi tiết dạng chứng từ, cùng trường Phương thức thanh toán và Thương hiệu thẻ điều kiện cho CTT.
 - `2026-10-29` (V3.0): Hoàn thành bộ 28 màn hình wireframe chi tiết trong `partner-fee-full-screens.html` bám sát 100% 4 ảnh màn hình thực tế upload và các yêu cầu logic Maker/Checker, 4 loại phí, bảng đối chiếu cũ/mới, dual listbox MCC và công thức tính phí.
 - `2026-10-29` (V2.1): Cập nhật vị trí Tab bar danh sách ngay trên thanh search, đưa Loại phí vào bộ lọc, ẩn thông tin YCPD cho các trạng thái không phải Pending.
 - `2026-10-28` (V2.0): Khởi tạo bộ HTML Wireframe tương tác SPA.
