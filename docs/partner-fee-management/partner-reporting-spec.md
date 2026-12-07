@@ -2,7 +2,7 @@
 type: feature-spec
 feature: partner-reporting
 status: draft
-updated: 2026-12-03
+updated: 2026-12-07
 links:
   - preview: docs/partner-fee-management/html-wireframe/partner-reporting-preview.html
   - related: docs/partner-fee-management/srs/partner-fee-management-screens.md
@@ -27,7 +27,6 @@ Thêm module **Báo cáo & Đối soát** với menu trái:
 |---|---|
 | Loại báo cáo | Phí xử lý giao dịch; Phí thanh toán |
 | Mã đối tác | Nhập / tra cứu mã đối tác |
-| Kỳ tính phí | Tháng; Ngày |
 | Loại giao dịch | Tất cả; Thanh toán; Hoàn trả |
 | Thời gian tính phí | Từ ngày – Đến ngày |
 
@@ -44,11 +43,11 @@ Người dùng chọn CTT hoặc QRGW từ menu trái và thiết lập bộ l�
 
 Các cột xuất QRGW theo thứ tự **STT, Mã đối tác, Tên đối tác, Tên loại phí, Loại giao dịch, Kỳ tính phí, Thời gian tính phí, Số lượng, Giá trị giao dịch, Tổng phí**. CTT bổ sung **Phương thức thanh toán** sau **Loại giao dịch**. Chỉ khi bộ lọc phương thức thanh toán là **Thẻ quốc tế**, file CTT có thêm cột **Thương hiệu thẻ** ngay sau **Phương thức thanh toán**.
 
-Số lượng là số giao dịch trong kỳ. Giá trị giao dịch và Tổng phí lần lượt là tổng giá trị và tổng phí tương ứng trong kỳ. File giữ kỳ **Ngày** hoặc **Tháng** cùng khoảng thời gian tính phí. Đơn vị tiền tệ trong mẫu là VND.
+Số lượng là số giao dịch trong kỳ. Giá trị giao dịch và Tổng phí lần lượt là tổng giá trị và tổng phí tương ứng trong kỳ. File giữ kỳ **Ngày** hoặc **Tháng** cùng khoảng thời gian tính phí. Đơn vị tiền tệ trong mẫu là VND. Kỳ tính phí là thông tin trong tệp xuất theo dữ liệu báo cáo.
 
 ## 5. Preview và file mẫu
 
-Mở [preview báo cáo đối tác](html-wireframe/partner-reporting-preview.html), chọn CTT hoặc QRGW ở menu trái rồi bấm **Xuất báo cáo**. Preview có dữ liệu giả lập tháng 11/2026 và ngày 15/11/2026. Dữ liệu CTT mẫu chỉ có giao dịch thẻ quốc tế.
+Mở [preview báo cáo đối tác](html-wireframe/partner-reporting-preview.html), chọn CTT hoặc QRGW ở menu trái rồi bấm **Xuất báo cáo**. Preview có dữ liệu giả lập tháng 11/2026 và ngày 15/11/2026. Bản preview này vẫn hiển thị trường Kỳ tính phí do được tạo trước khi cập nhật bộ lọc. Dữ liệu CTT mẫu chỉ có giao dịch thẻ quốc tế.
 
 - [Excel tổng hợp 12 trường hợp](html-wireframe/partner-reporting-samples/bao-cao-doi-tac-mau.xlsx)
 - [PDF tổng hợp 12 trường hợp](html-wireframe/partner-reporting-samples/bao-cao-doi-tac-mau.pdf)

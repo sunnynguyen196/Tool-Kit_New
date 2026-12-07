@@ -29,6 +29,7 @@ links:
 | 5 | **CTT-UC05** | Xử lý thông tin hồ sơ CHP Trả đối tác CTT | [uc-ctt-05-process-fee-profile](uc-ctt-05-process-fee-profile.md) | Maker, Checker, Quản lý | FR-003 đến FR-009, FR-012 | `4276:11637`–`4276:12834`, `4244:17738` | P0 |
 | 6 | **CTT-UC06** | Job tự động kích hoạt cấu hình CTT | [uc-ctt-06-auto-golive](uc-ctt-06-auto-golive.md) | Hệ thống (Scheduler) | FR-013 | System background task | P0 |
 | 7 | **CTT-UC07** | Tự động từ chối YCPD CTT quá ngày hiệu lực | [uc-ctt-07-auto-reject-expired](uc-ctt-07-auto-reject-expired.md) | Hệ thống | FR-014 | Job nền và lịch sử YCPD | P0 |
+| 8 | **CTT-UC08** | Thêm mới CHP trả đối tác CTT | [Đặc tả use case](uc-ctt-08-create-fee-profile.md) | Maker | FR-003, FR-004, FR-005, FR-008 | [Màn thêm mới trong SRS](../srs/SRS-Partner-Fee-CTT.md#ctt-uc08) | P0 |
 
 ## 1.2 CRUD Matrix phân hệ CTT
 
@@ -56,6 +57,7 @@ links:
 | 5 | **QR-UC05** | Xử lý thông tin hồ sơ CHP Trả đối tác QRGW | [uc-qr-05-process-fee-profile](uc-qr-05-process-fee-profile.md) | Maker, Checker, Quản lý | FR-003 đến FR-009, FR-012 | `4273:11572`–`4273:12767`, `4118:1345` | P0 |
 | 6 | **QR-UC06** | Job tự động kích hoạt cấu hình QRGW | [uc-qr-06-auto-golive](uc-qr-06-auto-golive.md) | Hệ thống (Scheduler) | FR-013 | System background task | P0 |
 | 7 | **QR-UC07** | Tự động từ chối YCPD QRGW quá ngày hiệu lực | [uc-qr-07-auto-reject-expired](uc-qr-07-auto-reject-expired.md) | Hệ thống | FR-014 | Job nền và lịch sử YCPD | P0 |
+| 8 | **QR-UC08** | Thêm mới CHP trả đối tác QRGW | [Đặc tả use case](uc-qr-08-create-fee-profile.md) | Maker | FR-003, FR-004, FR-005, FR-008 | [Màn thêm mới trong SRS](../srs/SRS-Partner-Fee-QRGW.md#qr-uc08) | P0 |
 
 ## 2.2 CRUD Matrix phân hệ QRGW
 

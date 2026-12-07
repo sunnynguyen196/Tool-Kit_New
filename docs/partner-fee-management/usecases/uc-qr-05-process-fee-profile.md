@@ -13,6 +13,8 @@ links:
 
 # 3.6 QR-UC05: Xử lý thông tin hồ sơ CHP Trả đối tác QRGW
 
+Maker bắt đầu xử lý từ cấu hình đã tồn tại. Xem [QR-UC08 — Thêm mới CHP trả đối tác QRGW](uc-qr-08-create-fee-profile.md) để tạo cấu hình hoặc lưu nháp.
+
 ## 3.6.1 Use case
 
 | Mục | Nội dung đặc tả chi tiết |

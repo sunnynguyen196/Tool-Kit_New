@@ -13,6 +13,8 @@ links:
 
 # 2.6 CTT-UC05: Xử lý thông tin hồ sơ CHP Trả đối tác CTT
 
+Maker bắt đầu xử lý từ cấu hình đã tồn tại. Xem [CTT-UC08 — Thêm mới CHP trả đối tác CTT](uc-ctt-08-create-fee-profile.md) để tạo cấu hình hoặc lưu nháp.
+
 ## 2.6.1 Use case
 
 | Mục | Nội dung đặc tả chi tiết |
