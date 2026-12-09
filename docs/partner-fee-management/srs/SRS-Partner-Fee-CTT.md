@@ -168,7 +168,41 @@ Sơ đồ trên là tổng quan. Quy tắc cho cập nhật, rút yêu cầu, đ
 
 ### 2.1.4 Job và tiến trình tự động
 
-Có hai job riêng: Auto-golive tại UC06 và tự động từ chối YCPD quá ngày hiệu lực tại UC07. Job tính phí giao dịch trong mẫu Word là nội dung khác với Auto-golive; bố cục mẫu không được dùng để suy diễn hoặc bổ sung một job tính phí mới vào phạm vi hiện có.
+UC06 kích hoạt cấu hình và UC07 tự động từ chối YCPD quá ngày hiệu lực.
+
+#### Job tính phí giao dịch CTT
+
+Đến lịch chạy, job chốt danh sách CHP Active rồi lấy các giao dịch còn ít nhất một loại phí chưa tạm tính. Mỗi giao dịch được xét độc lập trong từng nhóm phí còn thiếu. Cùng một giao dịch có thể chịu cả phí thanh toán và phí xử lý giao dịch (XLGD).
+
+```mermaid
+flowchart TD
+    A([Đến lịch chạy]) --> B["Chốt danh sách CHP CTT Active"]
+    B --> C["Lấy giao dịch còn loại phí chưa tạm tính"]
+    C --> P["Nhóm chưa tính phí thanh toán"]
+    C --> X["Nhóm chưa tính phí XLGD"]
+    P --> P1["Với từng giao dịch, đối chiếu tiêu chí và hiệu lực CHP phí thanh toán"]
+    X --> X1["Với từng giao dịch, lọc CHP XLGD theo tiêu chí"]
+    X1 --> R{"Giao dịch hoàn trả?"}
+    R -->|Không| D["Dùng ngày phát sinh giao dịch"]
+    R -->|Có| S{"CHP XLGD quy định dùng ngày nào?"}
+    S -->|Ngày gốc| G["Lấy ngày phát sinh giao dịch gốc"]
+    S -->|Ngày hoàn trả| H["Lấy ngày phát sinh giao dịch hoàn trả"]
+    D --> V["Kiểm tra hiệu lực CHP theo ngày đã chọn"]
+    G --> V
+    H --> V
+    V --> M{"Có CHP phù hợp cho loại phí đang xét?"}
+    P1 --> M
+    M -->|Không| K["Kết thúc xét khoản phí này"]
+    M -->|Có| T{"Biểu phí một bậc?"}
+    T -->|Có| U["Tính theo mức một bậc và ghi phí tạm tính cùng phí thực tế"]
+    T -->|Không| W["Tính theo cấu hình và ghi phí tạm tính"]
+    U --> N["Tiếp tục với các khoản phí còn lại"]
+    W --> N
+    K --> N
+    N --> Z([Kết thúc khi đã xét hết cả hai nhóm])
+```
+
+Tiêu chí đối chiếu gồm đối tác, phương thức thanh toán, thương hiệu thẻ đối với thẻ quốc tế, loại giao dịch và trạng thái giao dịch theo cấu hình. Giao dịch thành công hoặc thất bại đều có thể chịu phí nếu khớp CHP. Hệ thống bảo đảm tại mỗi thời điểm chỉ có một CHP Active cho cùng loại phí và bộ tiêu chí. Job ghi kết quả vào giao dịch theo từng loại phí.
 
 ### 2.1.5 Danh sách mối quan hệ trạng thái và hành động không được phép thao tác
 
