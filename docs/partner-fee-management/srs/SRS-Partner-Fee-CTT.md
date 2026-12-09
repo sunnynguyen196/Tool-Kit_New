@@ -624,13 +624,22 @@ Mỗi yêu cầu thuộc đúng phân hệ của cấu hình phí. Tên và các
 
 | Trạng thái bản ghi | Màn xử lý | Footer căn giữa (ngoài nút Đóng) |
 |---|---|---|
-| DRAFT | `4276:11637` | `Xóa nháp`, `Cập nhật thông tin`, `Gửi phê duyệt` |
-| NEW sau từ chối | `4276:12834` | `Xóa cấu hình`, `Cập nhật thông tin`, `Gửi phê duyệt lại` |
+| DRAFT | `4276:11637` | `Lưu nháp`, `Tạo mới` |
+| NEW sau từ chối | `4276:12834` | `Cập nhật thông tin`, `Gửi phê duyệt` |
 | READY | `4276:11937` | `Cập nhật thông tin` |
-| ACTIVE | `4276:12231` | `Cập nhật thông tin`, `Gửi phê duyệt cập nhật`, `Gửi yêu cầu tạm dừng` |
+| ACTIVE chưa có YCPD | `4276:12231` | `Cập nhật thông tin`, `Gửi phê duyệt cập nhật`, `Gửi yêu cầu tạm dừng` |
 | INACTIVE | `4276:12532` | `Cập nhật thông tin`, `Gửi yêu cầu mở kích hoạt` |
 
-Mỗi màn xử lý có thanh thao tác dọc bên phải giống màn chi tiết. Footer luôn có `Đóng` (không icon), căn giữa cùng các hành động trong bảng. PENDING Maker không chỉnh sửa trực tiếp; dùng rút yêu cầu hoặc thay đổi người phê duyệt. Chi tiết CTT và lịch sử hoạt động có footer chỉ gồm `Đóng`.
+Thanh bên phải gồm `Menu`, `Xử lý hồ sơ`, `Xem lịch sử giao dịch` và `Xóa`. Trên màn chi tiết, `Xử lý hồ sơ` và `Xem lịch sử giao dịch` bật ở mọi trạng thái. Trên màn xử lý, `Xử lý hồ sơ` hiển thị màu xám và `Xem lịch sử giao dịch` vẫn bật. Trên cả hai màn, `Xóa` chỉ bật ở DRAFT và NEW. Trong menu ba chấm của danh sách, mục có biểu tượng bút mang nhãn `Xử lý hồ sơ`. Footer luôn có `Đóng` (không icon), căn giữa cùng các hành động trong bảng. PENDING Maker không chỉnh sửa trực tiếp; dùng rút yêu cầu hoặc thay đổi người phê duyệt. Chi tiết CTT và lịch sử hoạt động có footer chỉ gồm `Đóng`.
+
+#### CTT ACTIVE có yêu cầu cập nhật PENDING
+
+Cấu hình đang áp dụng giữ trạng thái ACTIVE trong khi yêu cầu cập nhật hiển thị PENDING. Ở cả màn chi tiết và màn xử lý, hàng nút cuối màn chỉ hiển thị `Đóng`. Khi chưa có YCPD, màn xử lý ACTIVE dùng đủ các nút trong bảng. Khối YCPD có hai cách hiển thị:
+
+| Hiển thị | Nội dung | Màn chi tiết | Màn xử lý |
+|---|---|---|---|
+| Thu gọn | Khối YCPD bên phải Thông tin chung hiển thị mã yêu cầu, thời gian tạo, trạng thái PENDING, người tạo và phòng ban. | `4523:2191` | `4523:2541` |
+| Mở rộng | Nền mờ, ngăn phê duyệt bên phải hiển thị thông tin yêu cầu, bảng Đang áp dụng / Đề xuất mới, lý do từ chối và hai thao tác Từ chối, Phê duyệt của người duyệt. | `4523:1373` | `4523:1723` |
 
 #### Bảng Đặc tả Từ điển Trường Dữ liệu (Screen Data Dictionary):
 
