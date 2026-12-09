@@ -202,6 +202,24 @@ flowchart TD
     N --> Z([Kết thúc khi đã xét hết cả hai nhóm])
 ```
 
+##### Mô tả chi tiết các bước
+
+| Bước | Mô tả chi tiết |
+|---|---|
+| 1. Chốt danh sách CHP | Đến lịch chạy, job lấy các cấu hình phí CTT có trạng thái **Active** cho hai loại phí thanh toán và phí xử lý giao dịch (XLGD). Job dùng cùng danh sách này trong suốt lượt xử lý. |
+| 2. Lấy giao dịch cần tính phí | Chọn các giao dịch CTT còn ít nhất một loại phí chưa tạm tính. Giao dịch thành công và thất bại đều được đưa ra xét nếu còn khoản phí cần tính. |
+| 3. Lập hai nhóm giao dịch | Đưa giao dịch vào nhóm tương ứng với khoản phí còn thiếu. Ví dụ, giao dịch đã có phí thanh toán tạm tính nhưng chưa có phí XLGD tạm tính chỉ vào nhóm XLGD. Giao dịch còn thiếu cả hai khoản vào cả hai nhóm. |
+| 4A. Đối chiếu CHP phí thanh toán | Với từng giao dịch trong nhóm thanh toán, đối chiếu đối tác, phương thức thanh toán, thương hiệu thẻ nếu là thẻ quốc tế, loại giao dịch, trạng thái giao dịch và thời gian hiệu lực của CHP phí thanh toán. Chuyển đến bước 5 với kết quả đối chiếu. |
+| 4B.1. Lọc CHP phí XLGD | Với từng giao dịch trong nhóm XLGD, lọc các CHP phí XLGD có cùng đối tác và khớp phương thức thanh toán, thương hiệu thẻ nếu là thẻ quốc tế, loại giao dịch và trạng thái giao dịch. |
+| 4B.2. Xác định ngày áp dụng phí XLGD | Với giao dịch khác hoàn trả, dùng ngày phát sinh giao dịch. Với giao dịch hoàn trả, đọc cách lấy ngày trên CHP đang xét và thực hiện bước 4B.2a hoặc 4B.2b. |
+| 4B.2a. Theo ngày giao dịch gốc | Tra giao dịch gốc tương ứng với giao dịch hoàn trả. Lấy ngày phát sinh của giao dịch gốc để kiểm tra hiệu lực CHP tại bước 4B.3. Khoản phí đang xét vẫn thuộc giao dịch hoàn trả. |
+| 4B.2b. Theo ngày giao dịch hoàn trả | Lấy ngày phát sinh của chính giao dịch hoàn trả để kiểm tra hiệu lực CHP tại bước 4B.3. |
+| 4B.3. Kiểm tra hiệu lực CHP phí XLGD | So sánh ngày đã xác định với thời gian áp dụng của CHP phí XLGD. CHP phù hợp khi vừa khớp các tiêu chí ở bước 4B.1, vừa có hiệu lực vào ngày đó. |
+| 5. Xử lý kết quả đối chiếu | Nếu tìm thấy CHP phù hợp, xét số bậc của biểu phí và thực hiện bước 6a hoặc 6b. Nếu không tìm thấy, kết thúc xét khoản phí này của giao dịch và chuyển đến bước 7. |
+| 6a. Tính phí với biểu phí một bậc | Áp dụng mức phí một bậc trên CHP. Ghi kết quả vào cả trường **phí tạm tính** và trường **phí thực tế** của loại phí đang xét trên giao dịch. |
+| 6b. Tính phí với biểu phí nhiều bậc | Tính phí theo cách tính được cấu hình trên CHP và ghi kết quả vào trường **phí tạm tính** của loại phí đang xét. Giữ nguyên trường phí thực tế ở lượt tính này. |
+| 7. Hoàn tất lượt chạy | Tiếp tục xét các khoản phí còn lại trong hai nhóm. Job kết thúc khi đã xét hết cả hai danh sách. |
+
 Tiêu chí đối chiếu gồm đối tác, phương thức thanh toán, thương hiệu thẻ đối với thẻ quốc tế, loại giao dịch và trạng thái giao dịch theo cấu hình. Giao dịch thành công hoặc thất bại đều có thể chịu phí nếu khớp CHP. Hệ thống bảo đảm tại mỗi thời điểm chỉ có một CHP Active cho cùng loại phí và bộ tiêu chí. Job ghi kết quả vào giao dịch theo từng loại phí.
 
 ### 2.1.5 Danh sách mối quan hệ trạng thái và hành động không được phép thao tác
