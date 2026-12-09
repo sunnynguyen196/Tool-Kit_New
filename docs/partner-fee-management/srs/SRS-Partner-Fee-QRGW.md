@@ -573,13 +573,13 @@ Mỗi yêu cầu thuộc đúng phân hệ của cấu hình phí. Tên và các
 
 | Trạng thái bản ghi | Màn xử lý | Footer căn giữa (ngoài nút Đóng) |
 |---|---|---|
-| DRAFT | `4273:11572` | `Xóa nháp`, `Cập nhật thông tin`, `Gửi phê duyệt` |
-| NEW sau từ chối | `4273:11873` | `Xóa cấu hình`, `Cập nhật thông tin`, `Gửi phê duyệt lại` |
-| READY | `4273:12182` | `Cập nhật thông tin` |
+| DRAFT | `4273:11572` | `Lưu nháp`, `Tạo mới` |
+| NEW sau từ chối | `4273:11873` | `Cập nhật thông tin`, `Gửi phê duyệt` |
+| READY | `4273:12182` | Chỉ có `Đóng` |
 | ACTIVE | `4273:12468` | `Cập nhật thông tin`, `Gửi phê duyệt cập nhật`, `Gửi yêu cầu tạm dừng` |
 | INACTIVE | `4273:12767` | `Cập nhật thông tin`, `Gửi yêu cầu mở kích hoạt` |
 
-Mỗi màn xử lý có thanh thao tác dọc bên phải giống màn chi tiết. Footer luôn có `Đóng` (không icon), căn giữa cùng các hành động trong bảng. PENDING Maker không chỉnh sửa trực tiếp; dùng rút yêu cầu hoặc thay đổi người phê duyệt. Chi tiết QRGW và lịch sử hoạt động có footer chỉ gồm `Đóng`.
+Thanh bên phải gồm `Menu`, `Xử lý hồ sơ`, `Xem lịch sử giao dịch` và `Xóa`. Trên màn chi tiết, `Xử lý hồ sơ` và `Xem lịch sử giao dịch` bật ở mọi trạng thái. Trên màn xử lý, `Xử lý hồ sơ` hiển thị màu xám và `Xem lịch sử giao dịch` vẫn bật. Trên cả hai màn, `Xóa` chỉ bật ở DRAFT và NEW. Trong menu ba chấm của danh sách, mục có biểu tượng bút mang nhãn `Xử lý hồ sơ`. Footer luôn có `Đóng` (không icon), căn giữa cùng các hành động trong bảng. PENDING Maker không chỉnh sửa trực tiếp; dùng rút yêu cầu hoặc thay đổi người phê duyệt. Chi tiết QRGW và lịch sử hoạt động có footer chỉ gồm `Đóng`.
 
 #### Bảng Đặc tả Từ điển Trường Dữ liệu (Screen Data Dictionary):
 
