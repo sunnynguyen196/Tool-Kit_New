@@ -96,7 +96,9 @@ Danh mục hiện hành được đối chiếu trực tiếp với Figma ngày 
 
 Các popup tính thử và cảnh báo nằm trong Section 03; nhóm xác nhận/thông báo nằm trong Section 05 (4216:15632), xem mục 1.3.
 
-**Quy tắc thao tác:** Màn chi tiết có thanh tác vụ dọc bên phải theo quyền/trạng thái; nút không khả dụng ở trạng thái hiện tại được disabled. Footer của màn chi tiết và lịch sử chỉ có nút `Đóng`, căn giữa, không icon. Màn xử lý mở từ nút hồ sơ trên thanh bên phải; footer căn giữa gồm `Đóng` và các nút nghiệp vụ theo trạng thái. DRAFT: `Xóa nháp`, `Cập nhật thông tin`, `Gửi phê duyệt`; NEW sau từ chối: `Xóa cấu hình`, `Cập nhật thông tin`, `Gửi phê duyệt lại`; READY: `Cập nhật thông tin`; ACTIVE: `Cập nhật thông tin`, `Gửi phê duyệt cập nhật`, `Gửi yêu cầu tạm dừng`; INACTIVE: `Cập nhật thông tin`, `Gửi yêu cầu mở kích hoạt`. PENDING Maker không có màn chỉnh sửa.
+Thanh bên phải gồm `Menu`, `Xử lý hồ sơ`, `Xem lịch sử giao dịch` và `Xóa`. Trên màn chi tiết, `Xử lý hồ sơ` và `Xem lịch sử giao dịch` bật ở mọi trạng thái. Trên màn xử lý, `Xử lý hồ sơ` hiển thị màu xám và `Xem lịch sử giao dịch` vẫn bật. Trên cả hai màn, `Xóa` chỉ bật ở DRAFT và NEW. Trong menu ba chấm của danh sách, mục có biểu tượng bút mang nhãn `Xử lý hồ sơ`.
+
+Hàng nút cuối màn chi tiết và lịch sử chỉ có `Đóng`, căn giữa và không có biểu tượng. Trên màn xử lý, DRAFT có thêm `Lưu nháp` và `Tạo mới`. NEW sau từ chối có thêm `Cập nhật thông tin` và `Gửi phê duyệt`. READY của CTT có thêm `Cập nhật thông tin`, còn READY của QRGW chỉ có `Đóng`. ACTIVE có thêm `Cập nhật thông tin`, `Gửi phê duyệt cập nhật` và `Gửi yêu cầu tạm dừng`. INACTIVE có thêm `Cập nhật thông tin` và `Gửi yêu cầu mở kích hoạt`. Với CTT ACTIVE có YCPD cập nhật PENDING, hàng nút cuối màn chỉ có `Đóng` ở cả bản thu gọn và mở rộng. [Xem hai cách hiển thị YCPD trong SRS CTT](SRS-Partner-Fee-CTT.md#ctt-active-có-yêu-cầu-cập-nhật-pending).
 
 **Lịch sử hoạt động:** Màn hình CTT/QRGW hiển thị các sự kiện theo thời gian, tên/ vai trò người thực hiện, dấu thời gian và nội dung thay đổi (bao gồm chuyển trạng thái/YCPD hoặc thay đổi trường cấu hình); footer chỉ có `Đóng`.
 
